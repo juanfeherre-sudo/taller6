@@ -1,5 +1,6 @@
 package com.example;
 
+import com.example.math.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -7,34 +8,52 @@ public class AppTest {
 
     @Test
     public void testSuma() {
-        assertEquals(5, App.sumar(2, 3));
+        BinaryOperation op = new Suma();
+        assertTrue(op.isValid(2, 3));
+        assertEquals(5, op.execute(2, 3).intValue());
     }
 
     @Test
     public void testResta() {
-        assertEquals(-1, App.restar(2, 3));
+        BinaryOperation op = new Resta();
+        assertTrue(op.isValid(2, 3));
+        assertEquals(-1, op.execute(2, 3).intValue());
     }
 
     @Test
     public void testMultiplicacion() {
-        assertEquals(6, App.multiplicar(2, 3));
+        BinaryOperation op = new Multiplicacion();
+        assertTrue(op.isValid(2, 3));
+        assertEquals(6, op.execute(2, 3).intValue());
     }
 
     @Test
     public void testDivision() {
-        assertEquals(2.5, App.dividir(5, 2));
-        assertThrows(IllegalArgumentException.class, () -> App.dividir(5, 0));
+        BinaryOperation op = new Division();
+        assertTrue(op.isValid(5, 2));
+        assertEquals(2.5, op.execute(5, 2).doubleValue());
+        
+        assertFalse(op.isValid(5, 0));
+        assertEquals("No se puede dividir por cero.", op.getValidationErrorMessage());
     }
 
     @Test
     public void testRaizCuadrada() {
-        assertEquals(3.0, App.raizCuadrada(9));
-        assertThrows(IllegalArgumentException.class, () -> App.raizCuadrada(-1));
+        UnaryOperation op = new RaizCuadrada();
+        assertTrue(op.isValid(9));
+        assertEquals(3.0, op.execute(9).doubleValue());
+        
+        assertFalse(op.isValid(-1));
+        assertEquals("No se puede calcular la raíz cuadrada de un número negativo.", op.getValidationErrorMessage());
     }
 
     @Test
     public void testLogaritmoNatural() {
-        assertEquals(0.0, App.logaritmoNatural(1));
-        assertThrows(IllegalArgumentException.class, () -> App.logaritmoNatural(0));
+        UnaryOperation op = new LogaritmoNatural();
+        assertTrue(op.isValid(1));
+        assertEquals(0.0, op.execute(1).doubleValue());
+        
+        assertFalse(op.isValid(0));
+        assertEquals("El logaritmo natural solo está definido para números mayores que cero.", op.getValidationErrorMessage());
     }
 }
